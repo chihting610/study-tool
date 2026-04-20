@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>學習抽題工具</title>
+</head>
+
+<body style="text-align:center; font-family:sans-serif;">
+
+<h2>📚 學習抽題工具</h2>
+
+<textarea id="questions" rows="10" cols="40" placeholder="輸入題目（每行一題）"></textarea>
+<br><br>
+
+<button onclick="draw()">隨機抽題</button>
+
+<h3 id="result"></h3>
+
+<script>
+function draw() {
+  let text = document.getElementById("questions").value;
+  let arr = text.split("\n").filter(q => q.trim() !== "");
+  
+  if(arr.length === 0){
+    alert("請先輸入題目！");
+    return;
+  }
+
+  let random = Math.floor(Math.random() * arr.length);
+  document.getElementById("result").innerText = arr[random];
+}
+</script>
+
+</body>
+</html>
